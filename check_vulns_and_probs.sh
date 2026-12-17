@@ -13,7 +13,10 @@ echo "=== INSTALLING GOVULNCHECK IF NECESSARY... ==="
 go install golang.org/x/vuln/cmd/govulncheck@latest
 
 echo "=== CHECKING GO VULNERABILITIES... ==="
-~/go/bin/govulncheck .
+# PATH has to be tweaked. Otherwise when govulncheck runs, it can depend on the
+# system default version of Go, which may be older than the version of Go used
+# by this project, and errors can result.
+PATH="$(go env GOROOT)/bin:$PATH" ~/go/bin/govulncheck .
 
 echo "=== RUNNING GO VET... ==="
 go vet .
